@@ -1,8 +1,6 @@
 """Automation tool: fetch data from a public API and write a dated log file."""
 from datetime import datetime
 
-import requests
-
 API_URL = "https://jsonplaceholder.typicode.com/posts/1"
 
 
@@ -24,6 +22,7 @@ def generate_log(data):
 
 def fetch_data():
     """Return a sample post from the API, or {} if the request fails."""
+    import requests
     try:
         response = requests.get(API_URL, timeout=10)
         if response.status_code == 200:

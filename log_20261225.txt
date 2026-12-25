@@ -1,4 +1,0 @@
-User logged in
-User updated profile
-Report exported
-Fetched post: sunt aut facere repellat provident occaecati excepturi optio reprehenderit
