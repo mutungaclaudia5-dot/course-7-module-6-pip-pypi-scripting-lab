@@ -1,19 +1,50 @@
+"""Automation tool: fetch data from a public API and write a dated log file."""
 from datetime import datetime
-import os
+
+import requests
+
+API_URL = "https://jsonplaceholder.typicode.com/posts/1"
+
 
 def generate_log(data):
-    # TODO: Implement log generation logic
+    """Write each item in data to log_YYYYMMDD.txt and return the filename."""
+    # Only lists are accepted
+    if not isinstance(data, list):
+        raise ValueError("data must be a list")
 
-    # STEP 1: Validate input
-    # Hint: Check if data is a list
+    filename = f"log_{datetime.now().strftime('%Y%m%d')}.txt"
 
-    # STEP 2: Generate a filename with today's date (e.g., "log_20250408.txt")
-    # Hint: Use datetime.now().strftime("%Y%m%d")
+    with open(filename, "w") as file:
+        for entry in data:
+            file.write(f"{entry}\n")
 
-    # STEP 3: Write the log entries to a file using File I/O
-    # Use a with open() block and write each line from the data list
-    # Example: file.write(f"{entry}\n")
+    print(f"Log written to {filename}")
+    return filename
 
-    # STEP 4: Print a confirmation message with the filename
 
-    pass
+def fetch_data():
+    """Return a sample post from the API, or {} if the request fails."""
+    try:
+        response = requests.get(API_URL, timeout=10)
+        if response.status_code == 200:
+            return response.json()
+    except requests.RequestException as error:
+        print(f"Request failed: {error}")
+    return {}
+
+
+def main():
+    post = fetch_data()
+    title = post.get("title", "No title found")
+    print("Fetched Post Title:", title)
+
+    generate_log([
+        "User logged in",
+        "User updated profile",
+        "Report exported",
+        f"Fetched post: {title}",
+    ])
+
+
+if __name__ == "__main__":
+    main()
